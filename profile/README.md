@@ -72,7 +72,7 @@ match your operational needs.
 
 | Component | What it does |
 |---|---|
-| **Wallet8:SDK** (`wallet8-sdk`, the `wallet8` facade crate) | The Rust protocol drivers: the OID4VCI issuance client, the OID4VP presentation client (verification, DCQL, the encrypted/dc_api responses, the status layer), the holder-service contracts. Consumed by any vertical's backend. |
+| **Wallet8:SDK** (`wallet8-sdk`, the `wallet8` facade crate) | The protocol drivers: the OID4VCI issuance client, the OID4VP presentation client (verification, DCQL, the encrypted/dc_api responses, the status layer), the holder-service contracts. Consumed by any vertical's backend. |
 | **Wallet8:Holder** (`wallet8-holder`) | The holder backend service: the AES-256-GCM sealed credential vault, device-key registration (RFC 7638 thumbprints), the authorization-code orchestration (§3.4), presentation resolve/deliver with the §5.9 verification, the presentation history, the Token Status List sync. |
 | **Wallet8:Flutter** (`wallet8-flutter`) | The Flutter wallet SDK: the credential store, the OID4VCI/OID4VP drivers (the session-based consent flow, the deferred polling, the authorize round), the status sync - what every branded wallet embeds. |
 | **Wallet8:Wallet** (`wallet8-wallet`) | The reference Flutter web wallet: the certification surfaces (the vault, the scan intake, the consent preview, the error screen, the outcome landing), the deep-link routes, the DC API shim. |
