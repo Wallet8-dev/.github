@@ -1,6 +1,6 @@
 # Wallet8 - Digital Identity Wallet
 
-**Open-Source Secure Post-Quantum-Safe Digital Wallet Platform That Heals and Scales Itself.**
+**Autonomous, Quantum-Safe, Ultra-Low-Latency Digital Wallet.**
 
 **Wallet8 is [OpenID Certified](https://sentin8.dev/certification)** - certified by the OpenID Foundation for OpenID4VCI and OpenID4VP, including the High Assurance Interoperability Profile (HAIP).
 
