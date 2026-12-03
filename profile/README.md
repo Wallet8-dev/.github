@@ -4,6 +4,8 @@
 
 **Wallet8 is [OpenID Certified](https://sentin8.dev/certification)** - certified by the OpenID Foundation for OpenID4VCI and OpenID4VP, including the High Assurance Interoperability Profile (HAIP).
 
+**Website: [wallet8.dev](https://wallet8.dev/)** - the protocol reference, the credential formats, and the wallet SDK documentation.
+
 Wallet8 is the wallet vertical of the Sentin8 platform - the missing WALLET role
 of the digital-credential stack: the credential vault, the OID4VCI issuance
 client, the OID4VP presentation client, and the reference wallet app. Every
@@ -72,11 +74,11 @@ match your operational needs.
 
 | Component | What it does |
 |---|---|
-| **Wallet8:SDK** (`wallet8-sdk`, the `wallet8` facade crate) | The protocol drivers: the OID4VCI issuance client, the OID4VP presentation client (verification, DCQL, the encrypted/dc_api responses, the status layer), the holder-service contracts. Consumed by any vertical's backend. |
-| **Wallet8:Holder** (`wallet8-holder`) | The holder backend service: the AES-256-GCM sealed credential vault, device-key registration (RFC 7638 thumbprints), the authorization-code orchestration (§3.4), presentation resolve/deliver with the §5.9 verification, the presentation history, the Token Status List sync. |
-| **Wallet8:Flutter** (`wallet8-flutter`) | The Flutter wallet SDK: the credential store, the OID4VCI/OID4VP drivers (the session-based consent flow, the deferred polling, the authorize round), the status sync - what every branded wallet embeds. |
-| **Wallet8:Wallet** (`wallet8-wallet`) | The reference Flutter web wallet: the certification surfaces (the vault, the scan intake, the consent preview, the error screen, the outcome landing), the deep-link routes, the DC API shim. |
-| **Wallet8:E2E** (`wallet8-e2e`) | The Playwright harness: the happy-path flows + the OIDF negative modules (a bad-signature request, a missing nonce, an unsatisfiable DCQL query - each lands a visible error screen, never an empty vp_token). |
+| **[Wallet8:SDK](https://github.com/Wallet8-dev/wallet8-sdk)** (`wallet8-sdk`, the `wallet8` facade crate) | The protocol drivers: the OID4VCI issuance client, the OID4VP presentation client (verification, DCQL, the encrypted/dc_api responses, the status layer), the holder-service contracts. Consumed by any vertical's backend. |
+| **[Wallet8:Holder](https://github.com/Wallet8-dev/wallet8-holder)** (`wallet8-holder`) | The holder backend service: the AES-256-GCM sealed credential vault, device-key registration (RFC 7638 thumbprints), the authorization-code orchestration (§3.4), presentation resolve/deliver with the §5.9 verification, the presentation history, the Token Status List sync. |
+| **[Wallet8:Flutter](https://github.com/Wallet8-dev/wallet8-flutter)** (`wallet8-flutter`) | The Flutter wallet SDK: the credential store, the OID4VCI/OID4VP drivers (the session-based consent flow, the deferred polling, the authorize round), the status sync - what every branded wallet embeds. |
+| **[Wallet8:Wallet](https://github.com/Wallet8-dev/wallet8-wallet)** (`wallet8-wallet`) | The reference Flutter web wallet: the certification surfaces (the vault, the scan intake, the consent preview, the error screen, the outcome landing), the deep-link routes, the DC API shim. |
+| **[Wallet8:E2E](https://github.com/Wallet8-dev/wallet8-e2e)** (`wallet8-e2e`) | The Playwright harness: the happy-path flows + the OIDF negative modules (a bad-signature request, a missing nonce, an unsatisfiable DCQL query - each lands a visible error screen, never an empty vp_token). |
 
 ## The credential formats
 
@@ -92,13 +94,13 @@ Wallet8 depends on these Sentin8 platform services for cross-cutting concerns:
 
 | Platform Service | What Wallet8 gets from it | Dependency direction |
 |---|---|---|
-| **Sentin8:Auth** | The issuer + verifier roles the wallet talks to; the single identity plane (one token issuer, one JWKS) | wallet8 → Auth (issuance + presentation rounds) |
-| **Sentin8:BFF** | Proxy, delegation gateway, client session custody. Flutter apps never call services directly. | wallet8 ← BFF (user tokens proxied to the holder) |
-| **Sentin8:SDK** (`sentin8::mdoc`) | The shared mdoc wire engine (the MSO, the IssuerSigned, the DeviceResponse, the session transcripts) | wallet8 → SDK (the wire forms) |
-| **Sentin8:Shell** | The service boot: registration, the PQ-TLS listener, the config, the pool | wallet8 → Shell (the holder boot) |
-| **Sentin8:Bus** | Durable event transport (the business events: `credential:stored`, `credential:revoked`, `presentation:recorded`) | wallet8 → Bus (event emission) |
-| **Sentin8:Stat** | Business metrics aggregation and telemetry | wallet8 → Stat (event ingestion) |
-| **Sentin8:Sys** | Organization/environment lifecycle, service enablement | wallet8 → Sys (env-init events) |
+| **[Sentin8:Auth](https://github.com/Sentin8/sentin8-auth)** | The issuer + verifier roles the wallet talks to; the single identity plane (one token issuer, one JWKS) | wallet8 → Auth (issuance + presentation rounds) |
+| **[Sentin8:BFF](https://github.com/Sentin8/sentin8-bff)** | Proxy, delegation gateway, client session custody. Flutter apps never call services directly. | wallet8 ← BFF (user tokens proxied to the holder) |
+| **[Sentin8:SDK](https://github.com/Sentin8/sentin8-sdk)** (`sentin8::mdoc`) | The shared mdoc wire engine (the MSO, the IssuerSigned, the DeviceResponse, the session transcripts) | wallet8 → SDK (the wire forms) |
+| **[Sentin8:Shell](https://github.com/Sentin8/sentin8-sdk)** | The service boot: registration, the PQ-TLS listener, the config, the pool | wallet8 → Shell (the holder boot) |
+| **[Sentin8:Bus](https://github.com/Sentin8/sentin8-bus)** | Durable event transport (the business events: `credential:stored`, `credential:revoked`, `presentation:recorded`) | wallet8 → Bus (event emission) |
+| **[Sentin8:Stat](https://github.com/Sentin8/sentin8-stat)** | Business metrics aggregation and telemetry | wallet8 → Stat (event ingestion) |
+| **[Sentin8:Sys](https://github.com/Sentin8/sentin8-sys)** | Organization/environment lifecycle, service enablement | wallet8 → Sys (env-init events) |
 
 ## Key Invariants
 
@@ -123,6 +125,12 @@ Wallet8 depends on these Sentin8 platform services for cross-cutting concerns:
 - **Spec-first, always** - every SDK function cites its normative
   section; a deviance from the specification is resolved against the
   specification's own text.
+
+## Repositories
+
+| Repository | Contents |
+|---|---|
+| [`wallet8-site`](https://github.com/Wallet8-dev/wallet8-site) | The public website at [wallet8.dev](https://wallet8.dev) |
 
 ---
 
